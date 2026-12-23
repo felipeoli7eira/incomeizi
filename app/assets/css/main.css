@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Kripa Variable", system-ui, -apple-system, sans-serif;
+}
+
 @plugin "daisyui" {
   themes: light --default, dark --prefersdark, sunset, dracula, nord, coffee, valentine, forest;
 }

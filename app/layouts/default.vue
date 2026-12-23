@@ -30,10 +30,6 @@ void incomeStore.load();
 </script>
 
 <style>
-html {
-    font-family: "Kripa Variable", system-ui, -apple-system, sans-serif;
-}
-
 .icon {
     font-size: 1.1rem;
 }
