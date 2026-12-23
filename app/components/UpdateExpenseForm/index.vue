@@ -35,18 +35,15 @@
 
                 <p v-if="expenseForm.type !== 'note' && errors.calculate" class="m-0 text-red-500 text-sm">{{ errors.calculate }}</p>
 
-                <label class="flex flex-col w-full mt-3">
-                    <div class="label m-0 p-0 mb-1">
-                        <span class="label-text">Tipo de item</span>
-                    </div>
-
+                <div class="w-full mt-3">
                     <VeeField @change="({ target }) => setFieldValue('type', target?.value)" as="select"
-                        v-model="expenseForm.type" name="type" class="select select-bordered w-full text-sm">
+                        v-model="expenseForm.type" name="type" aria-label="Tipo de item" class="select select-bordered w-full text-sm">
+                        <option disabled value="">Tipo de item</option>
                         <option value="expense">Despesa</option>
                         <option value="income">Receita</option>
                         <option value="note">Anotação</option>
                     </VeeField>
-                </label>
+                </div>
 
                 <p v-if="errors.type" class="m-0 text-red-500 text-sm">{{ errors.type }}</p>
 

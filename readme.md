@@ -41,6 +41,22 @@ Requisito: Node.js 24 e npm.
    ```
 5. Acesse o projeto no navegador em `http://localhost:8000`
 
+## Instalação e uso offline
+
+O Incomeizi pode ser instalado pelo navegador em um computador ou dispositivo móvel. Em navegadores compatíveis, use a opção de instalar o aplicativo; no iPhone ou iPad, use **Compartilhar → Adicionar à Tela de Início** no Safari.
+
+O funcionamento offline fica disponível depois que a versão de produção for aberta pela primeira vez com internet e os arquivos forem armazenados no dispositivo. Para testar localmente:
+
+```sh
+cd app
+npm run build
+npm run preview
+```
+
+O navegador exige HTTPS para instalar o aplicativo e usar o service worker, exceto em `localhost`. A opção de instalar e a experiência podem variar de acordo com o navegador e o sistema operacional.
+
+Os dados permanecem no armazenamento local do navegador ou aplicativo instalado; não há sincronização ou backup automático. Limpar os dados do site ou remover o aplicativo pode apagar esses dados. Em alguns sistemas, a instalação pode ter armazenamento separado do navegador.
+
 # Preview
 
 ![main.png](./docs/screenshots/main.png)

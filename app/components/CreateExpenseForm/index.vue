@@ -36,8 +36,8 @@
 
                     <VeeErrorMessage v-if="itemType !== 'note'" name="calculate" class="m-0 text-red-500 text-sm" />
 
-                    <VeeField v-model="itemType" as="select" name="type" class="mt-3 select select-bordered w-full text-sm">
-                        <option disabled selected value="">Selecione o tipo de item</option>
+                    <VeeField v-model="itemType" as="select" name="type" aria-label="Tipo de item" class="mt-3 select select-bordered w-full text-sm">
+                        <option disabled selected value="">Tipo de item</option>
                         <option value="expense">Despesa</option>
                         <option value="income">Receita</option>
                         <option value="note">Anotação</option>
