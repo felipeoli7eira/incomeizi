@@ -2,7 +2,7 @@
     <dialog ref="deleteExpenseDialog" id="deleteExpenseDialog" class="modal">
         <div class="modal-box">
             <h3 class="text-lg font-bold">Atenção!</h3>
-            <p class="py-4">Quer realmente deletar a despesa <b>"{{ selectedExpense?.name }}"</b> da lista de despesas?
+            <p class="py-4">Quer realmente deletar {{ itemDescription }} <b>"{{ selectedExpense?.name }}"</b> da lista?
             </p>
 
             <button class="btn btn-primary btn-block" @click="() => destroy(selectedExpense.id)">Sim, quero
@@ -30,6 +30,14 @@ const props = defineProps({
 const expensesStore = useExpensesStore()
 
 const selectedExpense = computed(() => expensesStore.find(props.ulid))
+const itemDescription = computed(() => {
+    switch (selectedExpense.value?.type) {
+        case 'expense': return 'a despesa'
+        case 'income': return 'a receita'
+        case 'note': return 'a anotação'
+        default: return 'o item'
+    }
+})
 
 const deleteExpenseDialog = ref<HTMLDialogElement | null>(null)
 
