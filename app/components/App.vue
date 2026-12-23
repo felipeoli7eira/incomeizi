@@ -5,18 +5,18 @@
 
         <div class="shadow-xl rounded-md hidden md:block">
             <div v-if="data.length" class="overflow-x-auto">
-                <table class="table table-xs diver-step-5--list-expenses-table">
-                    <thead class="text-base">
+                <table class="table expenses-table diver-step-5--list-expenses-table">
+                    <thead>
                         <tr class="bg-base-200">
-                            <th class="font-normal py-4 rounded-s-xs">Nome</th>
-                            <th class="font-normal py-4">Descrição</th>
-                            <th class="font-normal py-4">Valor</th>
-                            <th class="font-normal py-4">Calculando</th>
+                            <th class="py-4 rounded-s-xs">Nome</th>
+                            <th class="py-4">Descrição</th>
+                            <th class="py-4">Valor</th>
+                            <th class="py-4">Calculando</th>
                             <th></th>
                         </tr>
                     </thead>
 
-                    <tbody class="text-sm">
+                    <tbody>
                         <tr v-for="expense in data" :key="expense.id.concat('md')">
                             <td>
                                 <Icon v-if="expense?.type === 'income'" name="lucide:arrow-up-to-line" class="icon text-success" />
@@ -143,6 +143,16 @@ onMounted(useTour)
 </script>
 
 <style>
+.expenses-table thead th {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.expenses-table tbody td {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
 .circle-status {
     width: 7px;
     height: 7px;

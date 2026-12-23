@@ -9,7 +9,7 @@
                 <h3 class="text-lg font-bold">Cadastro</h3>
                 <p class="pb-4">Cadastre uma despesa / receita</p>
 
-                <label class="mt-3 input input-bordered flex items-center gap-2 text-sm">
+                <label class="mt-3 input w-full flex items-center gap-2 text-sm">
                     Valor: <input v-model="amountModelInput" v-money="moneySettings" type="text" name="amount" class="grow text-sm" placeholder="Ex.: 1200,00" />
                 </label>
                 <span v-if="amountErrorMessage.length" role="alert" class="text-red-500 text-sm mb-3">
@@ -17,13 +17,13 @@
                 </span>
 
                 <VeeForm class="mt-3" @submit="create" :validation-schema="validationSchema">
-                    <label class="input input-bordered flex items-center gap-2 text-sm">
+                    <label class="input w-full flex items-center gap-2 text-sm">
                         Nome: <VeeField name="name" type="text" class="grow text-sm" />
                     </label>
 
                     <VeeErrorMessage name="name" class="m-0 text-red-500 text-sm" />
 
-                    <label class="mt-3 input input-bordered flex items-center gap-2 text-sm">
+                    <label class="mt-3 input w-full flex items-center gap-2 text-sm">
                         Anotação: <VeeField name="details" type="text" class="grow text-sm w-full" />
                     </label>
 

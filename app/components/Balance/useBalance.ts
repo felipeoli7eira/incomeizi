@@ -1,5 +1,5 @@
 import { ref, watch } from "vue";
-import nuxtStorage from "nuxt-storage";
+import { getData, setData } from "nuxt-storage/local-storage";
 
 import { DISPLAY_BALANCE_STATE_PREFERENCE_LS_KEY } from "~/constants/keys";
 
@@ -17,7 +17,7 @@ export default function useBalance() {
   function saveVisibilityBalancePreferenceOnLocalStorage(
     preference: boolean
   ): void {
-    nuxtStorage.localStorage.setData(
+    setData(
       DISPLAY_BALANCE_STATE_PREFERENCE_LS_KEY,
       preference, // show = true, hide = false
       365,
@@ -26,7 +26,7 @@ export default function useBalance() {
   }
 
   function loadDisplayBalancePreferenceFromLocalStorage(): boolean {
-    const preference = nuxtStorage.localStorage.getData(
+    const preference = getData(
       DISPLAY_BALANCE_STATE_PREFERENCE_LS_KEY
     );
 

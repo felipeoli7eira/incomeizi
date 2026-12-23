@@ -21,17 +21,19 @@ O **Incomeizi** foi desenvolvido para fornecer uma interface objetiva e acessív
 
 ## Como rodar o projeto
 
+Requisito: Node.js 24 e npm.
+
 1. Clone o repositório:
    ```sh
    git clone git@github.com:felipeoli7eira/incomeizi.git
    ```
 2. Acesse o diretório do projeto:
    ```sh
-   cd incomeizi
+   cd incomeizi/app
    ```
 3. Instale as dependências:
    ```sh
-   npm install
+   npm ci
    ```
 4. Inicie o servidor de desenvolvimento:
    ```sh

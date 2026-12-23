@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import { INCOME_LS_KEY } from "~/constants/keys";
-import nuxtStorage from "nuxt-storage";
+import { getData, setData } from "nuxt-storage/local-storage";
 
 export const useIncomeStore = defineStore("income", () => {
   const income = ref(0);
@@ -17,7 +17,7 @@ export const useIncomeStore = defineStore("income", () => {
    * @returns number O valor carregado
    */
   function fromStorageOrDefault(): number {
-    let data = nuxtStorage.localStorage.getData(INCOME_LS_KEY);
+    let data = getData(INCOME_LS_KEY);
 
     if (data !== null) {
       return data;
@@ -27,7 +27,7 @@ export const useIncomeStore = defineStore("income", () => {
   }
 
   function saveOnLocalStorage(income: number): void {
-    nuxtStorage.localStorage.setData(INCOME_LS_KEY, income, 365, "d");
+    setData(INCOME_LS_KEY, income, 365, "d");
   }
 
   /**

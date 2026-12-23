@@ -1,4 +1,4 @@
-FROM node:lts-alpine
+FROM node:24-alpine
 
 WORKDIR /usr/frontend
 
@@ -7,7 +7,7 @@ ENV PORT=8000
 
 COPY ./app/package*.json ./
 
-RUN npm install
+RUN npm ci
 
 COPY ./app/ .
 

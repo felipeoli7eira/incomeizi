@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 import { type Expense } from "~/types/Expense";
-import nuxtStorage from "nuxt-storage";
+import { getData, setData } from "nuxt-storage/local-storage";
 import { ulid } from "ulid";
 import { Calculate } from "~/Enums/Calculate";
 import { useIncomeStore } from "../income";
@@ -67,7 +67,7 @@ export const useExpensesStore = defineStore("expenses", () => {
   }
 
   function saveState(): void {
-    nuxtStorage.localStorage.setData(
+    setData(
       EXPENSES_KEY_LOCALSTORAGE,
       data.value,
       325 * 2,
@@ -76,7 +76,7 @@ export const useExpensesStore = defineStore("expenses", () => {
   }
 
   function loadState(): void {
-    const storedData = nuxtStorage.localStorage.getData(
+    const storedData = getData(
       EXPENSES_KEY_LOCALSTORAGE
     );
     if (storedData) {

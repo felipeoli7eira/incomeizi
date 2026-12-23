@@ -1,9 +1,13 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
+import tailwindcss from '@tailwindcss/vite'
+
 export default defineNuxtConfig({
   compatibilityDate: '2024-04-03',
+  srcDir: '.',
+  dir: { app: 'app' },
+  css: ['~/assets/css/main.css'],
+  vite: { plugins: [tailwindcss()] },
   devtools: { enabled: true },
   modules: [
-    '@nuxtjs/tailwindcss',
     '@nuxt/icon',
     '@pinia/nuxt',
     '@nuxtjs/color-mode',

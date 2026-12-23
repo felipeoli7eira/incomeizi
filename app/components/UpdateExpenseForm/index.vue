@@ -4,7 +4,7 @@
             <h3 class="text-lg m-0 font-bold">Atualização</h3>
             <p class="pb-4 mt-0 text-sm">Atualize as informações da sua despesa</p>
 
-            <label class="mt-3 input input-bordered flex items-center gap-2 text-sm">
+            <label class="mt-3 input w-full flex items-center gap-2 text-sm">
                 Valor: <input v-model="expenseForm.amount" v-money="moneySettings" type="text" class="grow text-sm"
                     placeholder="Ex.: 1200,00" />
             </label>
@@ -12,21 +12,21 @@
             <p v-if="amountErrorMessage.length" class="m-0 text-red-500 text-sm">{{ amountErrorMessage }}</p>
 
             <VeeForm @submit="onSubmit" class="">
-                <label class="input input-bordered flex items-center gap-2 text-sm mt-3">
+                <label class="input w-full flex items-center gap-2 text-sm mt-3">
                     Nome: <input type="text" @input="({ target }) => setFieldValue('name', target?.value ?? '')"
                         v-model="expenseForm.name" />
                 </label>
 
                 <p v-if="errors.name" class="m-0 text-red-500 text-sm">{{ errors.name }}</p>
 
-                <label class="mt-3 input input-bordered flex items-center gap-2 text-sm">
+                <label class="mt-3 input w-full flex items-center gap-2 text-sm">
                     Anotação: <input type="text" v-model="expenseForm.details" class="grow text-sm w-full"
                         @input="({ target }) => setFieldValue('details', target?.value ?? '')" />
                 </label>
 
                 <p v-if="errors.details" class="m-0 text-red-500 text-sm">{{ errors.details }}</p>
 
-                <label class="form-control w-full mt-3">
+                <label class="flex flex-col w-full mt-3">
                     <div class="label m-0 p-0 mb-1">
                         <span class="label-text">Considerar no calculo?</span>
                     </div>
@@ -40,7 +40,7 @@
 
                 <p v-if="errors.calculate" class="m-0 text-red-500 text-sm">{{ errors.calculate }}</p>
 
-                <label class="form-control w-full mt-3">
+                <label class="flex flex-col w-full mt-3">
                     <div class="label m-0 p-0 mb-1">
                         <span class="label-text">Despesa ou receita? selecione</span>
                     </div>
@@ -74,11 +74,10 @@ import { defineProps } from 'vue'
 import { moneySettings } from '~/plugins/v-money'
 import { useExpensesStore } from '~/stores/expenses'
 import { toast } from '@steveyuowo/vue-hot-toast'
-import { z } from 'zod'
+import { validationSchema } from '~/components/CreateExpenseForm/schema'
 import { type Expense } from '~/types/Expense'
 import { useForm } from 'vee-validate'
 import { formatToMonetaryString, parseMonetaryString } from '~/helpers/parsers'
-import { toTypedSchema } from '@vee-validate/zod'
 import { isZeroNumberValue, isZeroStringValue } from '~/helpers/validators'
 
 const props = defineProps({
@@ -103,15 +102,7 @@ const amountErrorMessage = ref('')
 const selectedExpense = computed(() => expensesStore.find(props.ulid))
 
 const { handleSubmit, setValues, setFieldValue, errors } = useForm({
-    validationSchema: toTypedSchema(z.object({
-        name: z
-            .string({ message: 'Este campo deve ser um texto' })
-            .min(3, { message: 'Este campo deve ter no mínimo 3 letras' })
-            .max(20, { message: 'Este campo deve ter no máximo 20 letras' }),
-        details: z.optional(z.string()),
-        calculate: z.enum(['y', 'n'], { message: 'Escolha entre as opções disponíveis' }),
-        type: z.enum(['expense', 'income'], { message: 'Escolha entre as opções disponíveis' }),
-    }))
+    validationSchema
 })
 
 watch(selectedExpense, (selected: Expense | null): void => {

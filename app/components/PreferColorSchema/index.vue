@@ -40,13 +40,13 @@
 </template>
 
 <script lang="ts" setup>
-    import nuxtStorage from 'nuxt-storage'
+    import { getData, setData } from 'nuxt-storage/local-storage'
 
     const LOCALSTORAGE_PREFER_COLOR_SCHEMA_KEY_APP = 'INCOMEIZI_COLOR_SCHEMA_PREFERENCE'
     const colorMode = useColorMode()
 
     function onMountedHandler(): void {
-        let storedPreference = nuxtStorage.localStorage.getData(LOCALSTORAGE_PREFER_COLOR_SCHEMA_KEY_APP)
+        let storedPreference = getData(LOCALSTORAGE_PREFER_COLOR_SCHEMA_KEY_APP)
 
         if (storedPreference === null) {
             storedPreference = 'system'
@@ -64,7 +64,7 @@
             html.dataset.theme = preference
         }
 
-        nuxtStorage.localStorage.setData(LOCALSTORAGE_PREFER_COLOR_SCHEMA_KEY_APP, preference, 325 * 2, 'd')
+        setData(LOCALSTORAGE_PREFER_COLOR_SCHEMA_KEY_APP, preference, 325 * 2, 'd')
     }
 
     onMounted(onMountedHandler)
