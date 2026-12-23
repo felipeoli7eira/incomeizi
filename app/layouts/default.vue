@@ -1,5 +1,5 @@
 <template>
-    <div class="h-screen max-h-screen w-screen overflow-y-auto">
+    <div class="h-screen max-h-screen w-full overflow-y-auto">
         <Toaster />
         <div class="max-w-[1536px] mx-auto p-4">
             <Header />

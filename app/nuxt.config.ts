@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
+  app: { head: { title: 'Incomeizi' } },
   compatibilityDate: '2024-04-03',
   srcDir: '.',
   dir: { app: 'app' },

@@ -5,10 +5,11 @@ export const validationSchema = {
     if (value.length > 20) return 'Este campo deve ter no máximo 20 letras.'
     return true
   },
-  calculate(value: unknown) {
+  calculate(value: unknown, context: { form: { type?: string } }) {
+    if (context.form.type === 'note') return true
     return value === 'y' || value === 'n' || 'Escolha entre as opções disponíveis'
   },
   type(value: unknown) {
-    return value === 'expense' || value === 'income' || 'Escolha entre as opções disponíveis'
+    return value === 'expense' || value === 'income' || value === 'note' || 'Escolha entre as opções disponíveis'
   },
 }

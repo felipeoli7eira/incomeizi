@@ -2,14 +2,14 @@
     <dialog ref="updateExpenseDialog" id="updateExpenseDialog" class="modal">
         <div class="modal-box">
             <h3 class="text-lg m-0 font-bold">Atualização</h3>
-            <p class="pb-4 mt-0 text-sm">Atualize as informações da sua despesa</p>
+            <p class="pb-4 mt-0 text-sm">Atualize as informações do item</p>
 
-            <label class="mt-3 input w-full flex items-center gap-2 text-sm">
+            <label v-show="expenseForm.type !== 'note'" class="mt-3 input w-full flex items-center gap-2 text-sm">
                 Valor: <input v-model="expenseForm.amount" v-money="moneySettings" type="text" class="grow text-sm"
                     placeholder="Ex.: 1200,00" />
             </label>
 
-            <p v-if="amountErrorMessage.length" class="m-0 text-red-500 text-sm">{{ amountErrorMessage }}</p>
+            <p v-if="expenseForm.type !== 'note' && amountErrorMessage.length" class="m-0 text-red-500 text-sm">{{ amountErrorMessage }}</p>
 
             <VeeForm @submit="onSubmit" class="">
                 <label class="input w-full flex items-center gap-2 text-sm mt-3">
@@ -20,13 +20,13 @@
                 <p v-if="errors.name" class="m-0 text-red-500 text-sm">{{ errors.name }}</p>
 
                 <label class="mt-3 input w-full flex items-center gap-2 text-sm">
-                    Anotação: <input type="text" v-model="expenseForm.details" class="grow text-sm w-full"
+                    Descrição: <input type="text" v-model="expenseForm.details" class="grow text-sm w-full"
                         @input="({ target }) => setFieldValue('details', target?.value ?? '')" />
                 </label>
 
                 <p v-if="errors.details" class="m-0 text-red-500 text-sm">{{ errors.details }}</p>
 
-                <label class="flex flex-col w-full mt-3">
+                <label v-show="expenseForm.type !== 'note'" class="flex flex-col w-full mt-3">
                     <div class="label m-0 p-0 mb-1">
                         <span class="label-text">Considerar no calculo?</span>
                     </div>
@@ -38,17 +38,18 @@
                     </VeeField>
                 </label>
 
-                <p v-if="errors.calculate" class="m-0 text-red-500 text-sm">{{ errors.calculate }}</p>
+                <p v-if="expenseForm.type !== 'note' && errors.calculate" class="m-0 text-red-500 text-sm">{{ errors.calculate }}</p>
 
                 <label class="flex flex-col w-full mt-3">
                     <div class="label m-0 p-0 mb-1">
-                        <span class="label-text">Despesa ou receita? selecione</span>
+                        <span class="label-text">Tipo de item</span>
                     </div>
 
                     <VeeField @change="({ target }) => setFieldValue('type', target?.value)" as="select"
                         v-model="expenseForm.type" name="type" class="select select-bordered w-full text-sm">
                         <option value="expense">Despesa</option>
                         <option value="income">Receita</option>
+                        <option value="note">Anotação</option>
                     </VeeField>
                 </label>
 
@@ -78,7 +79,6 @@ import { validationSchema } from '~/components/CreateExpenseForm/schema'
 import { type Expense } from '~/types/Expense'
 import { useForm } from 'vee-validate'
 import { formatToMonetaryString, parseMonetaryString } from '~/helpers/parsers'
-import { isZeroNumberValue, isZeroStringValue } from '~/helpers/validators'
 
 const props = defineProps({
     ulid: {
@@ -120,6 +120,7 @@ watch(selectedExpense, (selected: Expense | null): void => {
         expenseForm.calculate = selected.calculate
         expenseForm.type = selected?.type
         expenseForm.id = selected.id
+        amountErrorMessage.value = ''
     }
 })
 
@@ -131,14 +132,16 @@ function closeDialog(): void {
 
 const onSubmit = handleSubmit((formData: Expense) => {
     if (selectedExpense.value?.id) {
-        if (isZeroStringValue(expenseForm.amount) || isZeroNumberValue(parseMonetaryString(expenseForm.amount))) {
-            amountErrorMessage.value = 'O campo valor não pode ser zero'
+        const amount = parseMonetaryString(expenseForm.amount)
+        if (formData.type !== 'note' && (!Number.isFinite(amount) || amount < 0 || !/^\d+(?:\.\d{3})*,\d{2}$/.test(expenseForm.amount))) {
+            amountErrorMessage.value = 'Informe um valor válido'
             return
         }
 
-        formData.amount = parseMonetaryString(expenseForm.amount)
+        formData.amount = formData.type === 'note' ? 0 : amount
+        if (formData.type === 'note') formData.calculate = 'n'
         expensesStore.update(selectedExpense.value.id, formData)
-        toast.success('Despesa atualizada')
+        toast.success('Item atualizado')
         closeDialog()
     }
 

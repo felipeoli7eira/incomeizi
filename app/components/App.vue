@@ -1,7 +1,7 @@
 <template>
     <div class="mt-5 rounded-md">
 
-        <p v-if="!data.length" class="text-center text-sm">Nenhuma despesa cadastrada.</p>
+        <p v-if="!data.length" class="text-center text-sm">Nenhum item cadastrado.</p>
 
         <div class="shadow-xl rounded-md hidden md:block">
             <div v-if="data.length" class="overflow-x-auto">
@@ -21,14 +21,16 @@
                             <td>
                                 <Icon v-if="expense?.type === 'income'" name="lucide:arrow-up-to-line" class="icon text-success" />
                                 <Icon v-else-if="expense?.type === 'expense'" name="lucide:arrow-down-to-line" class="icon text-error" />
+                                <Icon v-else-if="expense?.type === 'note'" name="lucide:sticky-note" class="icon" />
                                 <Icon v-else name="lucide:asterisk" class="icon text-gray-500" />
 
                                 <span class="px-3 d-inline-block">{{ expense.name }}</span>
                             </td>
                             <td>{{ cutLongDetails(expense?.details) }}</td>
-                            <td>{{ formatToMonetaryString(expense.amount) }}</td>
+                            <td>{{ expense.type === 'note' ? '—' : formatToMonetaryString(expense.amount) }}</td>
                             <td>
-                                <span v-if="expense?.type === undefined" class="text-sm badge badge-ghost">Não
+                                <span v-if="expense.type === 'note'" class="text-sm badge badge-ghost">Anotação</span>
+                                <span v-else-if="expense?.type === undefined" class="text-sm badge badge-ghost">Não
                                     classificado</span>
 
                                 <span v-else class="text-sm badge" :class="{ 'badge-success': expense.calculate === 'y', 'badge-error': expense.calculate === 'n' }">
@@ -51,29 +53,26 @@
         </div>
 
         <div v-if="data.length" class="md:hidden space-y-2">
-            <div v-for="expense in data" :key="expense.id.concat('sm')" class="card bg-base-200 w-100 shadow-xl">
+            <div v-for="expense in data" :key="expense.id.concat('sm')" class="card bg-base-200 w-full min-w-0 border shadow-xl" :class="{
+                'border-base-content/50': expense.type === 'note',
+                'border-success': expense.type !== 'note' && expense.calculate === 'y',
+                'border-error': expense.type !== 'note' && expense.calculate !== 'y'
+            }">
                 <div class="card-body p-3">
-                    <div class="flex items-center gap-1 justify-between">
-                        <h2 class="text-sm font-medium">{{ expense.name }}</h2>
+                    <h2 class="min-w-0 break-words text-sm font-medium">{{ expense.name }}</h2>
 
-                        <span class="text-sm badge" :class="{
-                            'badge-outline badge-ghost': expense?.type === undefined,
-                            'badge-success': expense?.type !== undefined && expense.calculate === 'y',
-                            'badge-error': expense?.type !== undefined && expense.calculate === 'n'
-                        }">calculando</span>
-                    </div>
+                    <p v-if="expense?.details" class="break-words text-xs font-normal">{{ cutLongDetails(expense?.details) }}</p>
 
-                    <p v-if="expense?.details" class="text-xs font-normal">{{ cutLongDetails(expense?.details) }}</p>
-
-                    <footer class="flex justify-between items-center">
-                        <p class="font-normal text-sm flex gap-2">
+                    <footer class="flex flex-wrap gap-2 justify-between items-center">
+                        <p class="min-w-0 break-all font-normal text-sm flex gap-2">
                             <Icon v-if="expense?.type === 'income'" name="lucide:arrow-up-to-line"
                                 class="icon text-success" />
                             <Icon v-else-if="expense?.type === 'expense'" name="lucide:arrow-down-to-line"
                                 class="icon text-error" />
+                            <Icon v-else-if="expense?.type === 'note'" name="lucide:sticky-note" class="icon" />
                             <Icon v-else name="lucide:asterisk" class="icon text-gray-500" />
 
-                            {{ formatToMonetaryString(expense.amount) }}
+                            {{ expense.type === 'note' ? '' : formatToMonetaryString(expense.amount) }}
                         </p>
 
                         <div class="space-x-1">
