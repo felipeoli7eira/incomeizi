@@ -18,7 +18,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-04-03',
   srcDir: '.',
   dir: { app: 'app' },
-  css: ['@fontsource-variable/inter', '~/assets/css/main.css'],
+  css: ['@fontsource-variable/kripa', '~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
   devtools: { enabled: true },
   modules: [

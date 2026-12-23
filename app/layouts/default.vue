@@ -31,7 +31,7 @@ void incomeStore.load();
 
 <style>
 html {
-    font-family: "Inter Variable", system-ui, -apple-system, sans-serif;
+    font-family: "Kripa Variable", system-ui, -apple-system, sans-serif;
 }
 
 .icon {
