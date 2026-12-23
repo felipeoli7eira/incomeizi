@@ -16,7 +16,7 @@
                     {{ amountErrorMessage }}
                 </span>
 
-                <VeeForm class="mt-3" @submit="create" :validation-schema="validationSchema">
+                <VeeForm class="mt-3" @submit="create" :validation-schema="validationSchema" :initial-values="{ calculate: 'y' }">
                     <label class="input w-full flex items-center gap-2 text-sm">
                         Nome: <VeeField name="name" type="text" class="grow text-sm" />
                     </label>
@@ -29,11 +29,10 @@
 
                     <VeeErrorMessage name="details" class="m-0 text-red-500 text-sm" />
 
-                    <VeeField v-show="itemType !== 'note'" as="select" name="calculate" class="mt-3 select select-bordered w-full text-sm">
-                        <option disabled selected value="">Incluir nos calculos? selecione</option>
-                        <option value="y">Sim</option>
-                        <option value="n">Não</option>
-                    </VeeField>
+                    <label v-show="itemType !== 'note'" class="mt-4 flex items-center justify-between gap-3 text-sm cursor-pointer">
+                        <span>Considerar no cálculo</span>
+                        <VeeField name="calculate" type="checkbox" value="y" unchecked-value="n" role="switch" class="toggle toggle-primary" />
+                    </label>
 
                     <VeeErrorMessage v-if="itemType !== 'note'" name="calculate" class="m-0 text-red-500 text-sm" />
 

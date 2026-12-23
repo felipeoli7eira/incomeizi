@@ -57,7 +57,7 @@
                 <div class="card-body p-3">
                     <div class="flex items-start justify-between gap-2">
                         <h2 class="min-w-0 break-words text-sm font-medium">{{ expense.name }}</h2>
-                        <span class="badge badge-ghost badge-sm shrink-0">{{ expense.type === 'note' ? 'Anotação' : expense.calculate === 'y' ? 'Calculado' : 'Não calculado' }}</span>
+                        <span v-if="expense.type !== 'note' && expense.calculate === 'n'" class="h-2.5 w-2.5 shrink-0 rounded-full bg-error" role="img" aria-label="Não calculado" title="Não calculado"></span>
                     </div>
 
                     <p v-if="expense?.details" class="break-words text-xs font-normal">{{ cutLongDetails(expense?.details) }}</p>
@@ -107,7 +107,10 @@ const expensesStore = useExpensesStore()
 const expenseToUpdateUlid = ref('')
 const expenseToDeleteUlid = ref('')
 
-const data = computed(() => [...expensesStore.data].sort((a: Expense, b: Expense) => a.calculate === 'y' ? -1 : 1))
+const data = computed(() => [...expensesStore.data].sort((a: Expense, b: Expense) => {
+    const order = (item: Expense) => item.type === 'note' ? 2 : item.calculate === 'n' ? 1 : 0
+    return order(a) - order(b)
+}))
 
 function openUpdateExpenseFormDialog(expenseUlid: string) {
     expenseToUpdateUlid.value = expenseUlid

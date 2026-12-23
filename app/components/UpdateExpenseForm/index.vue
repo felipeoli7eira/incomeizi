@@ -26,16 +26,11 @@
 
                 <p v-if="errors.details" class="m-0 text-red-500 text-sm">{{ errors.details }}</p>
 
-                <label v-show="expenseForm.type !== 'note'" class="flex flex-col w-full mt-3">
-                    <div class="label m-0 p-0 mb-1">
-                        <span class="label-text">Considerar no calculo?</span>
-                    </div>
-
-                    <VeeField @change="({ target }) => setFieldValue('calculate', target?.value)" as="select"
-                        v-model="expenseForm.calculate" name="calculate" class="select select-bordered w-full text-sm">
-                        <option value="y">Sim</option>
-                        <option value="n">Não</option>
-                    </VeeField>
+                <label v-show="expenseForm.type !== 'note'" class="mt-4 flex items-center justify-between gap-3 text-sm cursor-pointer">
+                    <span>Considerar no cálculo</span>
+                    <input v-model="expenseForm.calculate" type="checkbox" true-value="y" false-value="n"
+                        role="switch" class="toggle toggle-primary"
+                        @change="setFieldValue('calculate', expenseForm.calculate)" />
                 </label>
 
                 <p v-if="expenseForm.type !== 'note' && errors.calculate" class="m-0 text-red-500 text-sm">{{ errors.calculate }}</p>
