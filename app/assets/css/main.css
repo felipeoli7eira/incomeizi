@@ -5,5 +5,5 @@
 }
 
 @plugin "daisyui" {
-  themes: light --default, dark --prefersdark, sunset, dracula, nord, coffee, valentine, forest;
+  themes: all;
 }

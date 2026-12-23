@@ -10,7 +10,7 @@
                     <h3 class="text-lg font-bold">Tema do aplicativo</h3>
                     <p class="mb-5">Selecione entre os temas disponíveis</p>
 
-                    <div class="flex flex-col md:flex-row justify-center gap-2 flex-wrap">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                         <button class="btn" type="button" :class="{'btn-active': colorMode.preference === 'light'}" @click="setPreferColorSchema('light')">
                             <Icon name="lucide:sun" class="icon" /> Claro
                         </button>
@@ -20,12 +20,9 @@
                         <button class="btn" :class="{'btn-active': colorMode.preference === 'system'}" type="button" @click="setPreferColorSchema('system')">
                             <Icon name="lucide:user" class="icon" /> Sistema
                         </button>
-                        <button class="btn" :class="{'btn-active': colorMode.preference === 'sunset'}" type="button" @click="setPreferColorSchema('sunset')">Sunset</button>
-                        <button class="btn" :class="{'btn-active': colorMode.preference === 'dracula'}" type="button" @click="setPreferColorSchema('dracula')">Dracula</button>
-                        <button class="btn" :class="{'btn-active': colorMode.preference === 'nord'}" type="button" @click="setPreferColorSchema('nord')">Nord</button>
-                        <button class="btn" :class="{'btn-active': colorMode.preference === 'coffee'}" type="button" @click="setPreferColorSchema('coffee')">Coffee</button>
-                        <button class="btn" :class="{'btn-active': colorMode.preference === 'valentine'}" type="button" @click="setPreferColorSchema('valentine')">Valentine</button>
-                        <button class="btn" :class="{'btn-active': colorMode.preference === 'forest'}" type="button" @click="setPreferColorSchema('forest')">Forest</button>
+                        <button v-for="theme in themes" :key="theme" class="btn capitalize" :class="{ 'btn-active': colorMode.preference === theme }" type="button" @click="setPreferColorSchema(theme)">
+                            {{ theme }}
+                        </button>
                     </div>
 
                     <div class="modal-action">
@@ -44,6 +41,13 @@
 
     const LOCALSTORAGE_PREFER_COLOR_SCHEMA_KEY_APP = 'INCOMEIZI_COLOR_SCHEMA_PREFERENCE'
     const colorMode = useColorMode()
+    const themes = [
+        'cupcake', 'bumblebee', 'emerald', 'corporate', 'synthwave', 'retro',
+        'cyberpunk', 'valentine', 'halloween', 'garden', 'forest', 'aqua',
+        'lofi', 'pastel', 'fantasy', 'wireframe', 'black', 'luxury', 'dracula',
+        'cmyk', 'autumn', 'business', 'acid', 'lemonade', 'night', 'coffee',
+        'winter', 'dim', 'nord', 'sunset', 'caramellatte', 'abyss', 'silk',
+    ]
 
     function onMountedHandler(): void {
         let storedPreference = getData(LOCALSTORAGE_PREFER_COLOR_SCHEMA_KEY_APP)
@@ -58,14 +62,14 @@
     function setPreferColorSchema(preference: string): void {
         colorMode.preference = preference
 
-        const html = document.querySelector('html')
-
-        if (html) {
-            html.dataset.theme = preference
-        }
-
         setData(LOCALSTORAGE_PREFER_COLOR_SCHEMA_KEY_APP, preference, 325 * 2, 'd')
     }
+
+    watchEffect(() => {
+        if (import.meta.client) {
+            document.documentElement.dataset.theme = colorMode.preference === 'system' ? colorMode.value : colorMode.preference
+        }
+    })
 
     onMounted(onMountedHandler)
 </script>
