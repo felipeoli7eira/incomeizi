@@ -27,7 +27,7 @@
                                 <span class="px-3 d-inline-block">{{ expense.name }}</span>
                             </td>
                             <td>{{ cutLongDetails(expense?.details) }}</td>
-                            <td>{{ expense.type === 'note' ? '—' : formatToMonetaryString(expense.amount) }}</td>
+                            <td>{{ expense.type === 'note' ? '—' : displayItemAmount(expense.amount) }}</td>
                             <td>
                                 <span v-if="expense.type === 'note'" class="text-sm badge badge-ghost">Anotação</span>
                                 <span v-else-if="expense?.type === undefined" class="text-sm badge badge-ghost">Não
@@ -71,7 +71,7 @@
                             <Icon v-else-if="expense?.type === 'note'" name="lucide:sticky-note" class="icon" />
                             <Icon v-else name="lucide:asterisk" class="icon text-gray-500" />
 
-                            {{ expense.type === 'note' ? '' : formatToMonetaryString(expense.amount) }}
+                            {{ expense.type === 'note' ? '' : displayItemAmount(expense.amount) }}
                         </p>
 
                         <div class="space-x-1">
@@ -98,11 +98,17 @@
 <script lang="ts" setup>
 import { useExpensesStore } from '~/stores/expenses'
 import { Calculate } from '~/Enums/Calculate'
-import { formatToMonetaryString } from '~/helpers/parsers'
+import { formatToMonetaryString, maskMonetaryString } from '~/helpers/parsers'
+import { useDisplayPreferencesStore } from '~/stores/displayPreferences'
 import useTour from '~/hooks/useTour'
 import { type Expense } from '~/types/Expense'
 
 const expensesStore = useExpensesStore()
+const displayPreferences = useDisplayPreferencesStore()
+
+function displayItemAmount(amount: number) {
+    return displayPreferences.showItemValues ? formatToMonetaryString(amount) : maskMonetaryString(amount)
+}
 
 const expenseToUpdateUlid = ref('')
 const expenseToDeleteUlid = ref('')

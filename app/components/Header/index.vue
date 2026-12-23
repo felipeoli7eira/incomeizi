@@ -6,6 +6,7 @@
             <CreateExpenseForm />
             <Settings />
             <PreferColorSchema />
+            <DisplaySettings />
         </div>
     </header>
 </template>
