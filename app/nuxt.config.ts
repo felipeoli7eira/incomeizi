@@ -4,7 +4,7 @@ export default defineNuxtConfig({
   app: { head: {
     title: 'Incomeizi',
     meta: [
-      { name: 'theme-color', content: '#102b29' },
+      { name: 'theme-color', content: '#ffffff' },
       { name: 'apple-mobile-web-app-capable', content: 'yes' },
       { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
       { name: 'apple-mobile-web-app-title', content: 'Incomeizi' },
@@ -48,8 +48,8 @@ export default defineNuxtConfig({
       start_url: '/',
       scope: '/',
       display: 'standalone',
-      background_color: '#102b29',
-      theme_color: '#102b29',
+      background_color: '#ffffff',
+      theme_color: '#ffffff',
       icons: [
         { src: '/icons/pwa/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
         { src: '/icons/pwa/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

@@ -65,9 +65,22 @@
         setData(LOCALSTORAGE_PREFER_COLOR_SCHEMA_KEY_APP, preference, 325 * 2, 'd')
     }
 
+    function updateBrowserThemeColor(): void {
+        const color = getComputedStyle(document.documentElement).getPropertyValue('--color-base-100').trim()
+        const context = document.createElement('canvas').getContext('2d')
+        const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+        if (!color || !context || !meta) return
+
+        context.fillStyle = color
+        context.fillRect(0, 0, 1, 1)
+        const [red, green, blue] = context.getImageData(0, 0, 1, 1).data
+        meta.content = `rgb(${red}, ${green}, ${blue})`
+    }
+
     watchEffect(() => {
         if (import.meta.client) {
             document.documentElement.dataset.theme = colorMode.preference === 'system' ? colorMode.value : colorMode.preference
+            requestAnimationFrame(updateBrowserThemeColor)
         }
     })
 
