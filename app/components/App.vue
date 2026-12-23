@@ -53,13 +53,12 @@
         </div>
 
         <div v-if="data.length" class="md:hidden space-y-2">
-            <div v-for="expense in data" :key="expense.id.concat('sm')" class="card bg-base-200 w-full min-w-0 border shadow-xl" :class="{
-                'border-base-content/50': expense.type === 'note',
-                'border-success': expense.type !== 'note' && expense.calculate === 'y',
-                'border-error': expense.type !== 'note' && expense.calculate !== 'y'
-            }">
+            <div v-for="expense in data" :key="expense.id.concat('sm')" class="card bg-base-200 w-full min-w-0 border border-base-content/20 shadow-xl">
                 <div class="card-body p-3">
-                    <h2 class="min-w-0 break-words text-sm font-medium">{{ expense.name }}</h2>
+                    <div class="flex items-start justify-between gap-2">
+                        <h2 class="min-w-0 break-words text-sm font-medium">{{ expense.name }}</h2>
+                        <span class="badge badge-ghost badge-sm shrink-0">{{ expense.type === 'note' ? 'Anotação' : expense.calculate === 'y' ? 'Calculado' : 'Não calculado' }}</span>
+                    </div>
 
                     <p v-if="expense?.details" class="break-words text-xs font-normal">{{ cutLongDetails(expense?.details) }}</p>
 
