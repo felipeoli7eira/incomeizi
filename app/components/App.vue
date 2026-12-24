@@ -3,46 +3,43 @@
 
         <p v-if="!data.length" class="text-center text-sm">Nenhum item cadastrado.</p>
 
-        <div class="shadow-xl rounded-md hidden md:block">
-            <div v-if="data.length" class="overflow-x-auto">
+        <div v-if="data.length" class="desktop-list hidden md:block">
+            <div class="overflow-x-auto">
                 <table class="table expenses-table diver-step-5--list-expenses-table">
                     <thead>
-                        <tr class="bg-base-200">
-                            <th class="py-4 rounded-s-xs">Nome</th>
-                            <th class="py-4">Descrição</th>
-                            <th class="py-4">Valor</th>
-                            <th class="py-4">Calculando</th>
-                            <th></th>
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col" class="desktop-amount">Valor</th>
+                            <th scope="col" class="desktop-actions-heading"><span class="sr-only">Ações</span></th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        <tr v-for="expense in data" :key="expense.id.concat('md')">
+                        <tr v-for="expense in data" :key="expense.id.concat('md')" class="desktop-row" :class="{ 'desktop-row-excluded': expense.type !== 'note' && expense.calculate === 'n' }">
                             <td>
-                                <Icon v-if="expense?.type === 'income'" name="lucide:arrow-up-to-line" class="icon text-success" />
-                                <Icon v-else-if="expense?.type === 'expense'" name="lucide:arrow-down-to-line" class="icon text-error" />
-                                <Icon v-else-if="expense?.type === 'note'" name="lucide:sticky-note" class="icon" />
-                                <Icon v-else name="lucide:asterisk" class="icon text-gray-500" />
-
-                                <span class="px-3 d-inline-block">{{ expense.name }}</span>
+                                <div class="desktop-item">
+                                    <span class="desktop-item-icon" :class="{ 'text-success': expense.type === 'income', 'text-error': expense.type === 'expense' }" aria-hidden="true">
+                                        <Icon v-if="expense?.type === 'income'" name="lucide:arrow-up-to-line" class="icon" />
+                                        <Icon v-else-if="expense?.type === 'expense'" name="lucide:arrow-down-to-line" class="icon" />
+                                        <Icon v-else-if="expense?.type === 'note'" name="lucide:sticky-note" class="icon" />
+                                        <Icon v-else name="lucide:asterisk" class="icon" />
+                                    </span>
+                                    <div class="desktop-item-text">
+                                        <div class="tooltip tooltip-right" :data-tip="expense.details || 'Nenhuma descrição informada.'">
+                                            <button type="button" class="desktop-item-name" @click="openDetailsDialog(expense)">{{ expense.name }}</button>
+                                        </div>
+                                    </div>
+                                </div>
                             </td>
-                            <td>{{ cutLongDetails(expense?.details) }}</td>
-                            <td>{{ expense.type === 'note' ? '—' : displayItemAmount(expense.amount) }}</td>
-                            <td>
-                                <span v-if="expense.type === 'note'" class="text-sm badge badge-ghost">Anotação</span>
-                                <span v-else-if="expense?.type === undefined" class="text-sm badge badge-ghost">Não
-                                    classificado</span>
-
-                                <span v-else class="text-sm badge" :class="{ 'badge-success': expense.calculate === 'y', 'badge-error': expense.calculate === 'n' }">
-                                    {{ Calculate[expense.calculate] }}
-                                </span>
+                            <td class="desktop-amount desktop-value">
+                                <template v-if="expense.type !== 'note'">{{ displayItemAmount(expense.amount) }}</template>
                             </td>
-                            <td class="md:space-x-1 space-y-1 md:space-y-0">
-                                <button class="btn btn-sm" @click="() => openUpdateExpenseFormDialog(expense.id)">
+                            <td class="desktop-actions">
+                                <button type="button" class="btn btn-ghost btn-sm btn-square" :aria-label="`Editar ${expense.name}`" title="Editar" @click="openUpdateExpenseFormDialog(expense.id)">
                                     <Icon name="lucide:list-collapse" class="icon" />
                                 </button>
 
-                                <button type="button" class="btn btn-sm" @click="() => openDeleteExpenseFormDialog(expense.id)">
+                                <button type="button" class="btn btn-ghost btn-sm btn-square" :aria-label="`Excluir ${expense.name}`" title="Excluir" @click="openDeleteExpenseFormDialog(expense.id)">
                                     <Icon name="lucide:trash" class="icon" />
                                 </button>
                             </td>
@@ -90,6 +87,17 @@
             </div>
         </div>
 
+        <dialog ref="detailsDialog" class="modal" aria-labelledby="details-dialog-title">
+            <div class="modal-box">
+                <h3 id="details-dialog-title" class="text-lg font-bold">{{ selectedDetailsExpense?.name }}</h3>
+                <p class="py-4 whitespace-pre-wrap break-words">{{ selectedDetailsExpense?.details || 'Nenhuma descrição informada.' }}</p>
+                <div class="modal-action">
+                    <form method="dialog"><button class="btn">Fechar</button></form>
+                </div>
+            </div>
+            <form method="dialog" class="modal-backdrop"><button aria-label="Fechar descrição">Fechar</button></form>
+        </dialog>
+
         <DeleteExpenseDialog :ulid="expenseToDeleteUlid" />
         <UpdateExpenseForm :ulid="expenseToUpdateUlid" />
     </div>
@@ -97,7 +105,6 @@
 
 <script lang="ts" setup>
 import { useExpensesStore } from '~/stores/expenses'
-import { Calculate } from '~/Enums/Calculate'
 import { formatToMonetaryString, maskMonetaryString } from '~/helpers/parsers'
 import { useDisplayPreferencesStore } from '~/stores/displayPreferences'
 import useTour from '~/hooks/useTour'
@@ -108,6 +115,14 @@ const displayPreferences = useDisplayPreferencesStore()
 
 function displayItemAmount(amount: number) {
     return displayPreferences.showItemValues ? formatToMonetaryString(amount) : maskMonetaryString(amount)
+}
+
+const detailsDialog = ref<HTMLDialogElement | null>(null)
+const selectedDetailsExpense = ref<Expense | null>(null)
+
+function openDetailsDialog(expense: Expense) {
+    selectedDetailsExpense.value = expense
+    detailsDialog.value?.showModal()
 }
 
 const expenseToUpdateUlid = ref('')
@@ -150,47 +165,76 @@ onMounted(useTour)
 </script>
 
 <style>
+.desktop-list {
+    overflow: hidden;
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+    border-radius: 0.875rem;
+    background: var(--color-base-100);
+    box-shadow: 0 8px 24px -16px color-mix(in oklab, var(--color-base-content) 25%, transparent);
+}
+
+.expenses-table {
+    min-width: 480px;
+    width: 100%;
+}
+
 .expenses-table thead th {
-    font-size: 0.875rem;
+    padding: 0.625rem 0.875rem;
+    background: var(--color-base-200);
+    color: var(--color-base-content);
+    font-size: 0.75rem;
     font-weight: 600;
+    text-transform: uppercase;
+    opacity: 0.8;
 }
 
 .expenses-table tbody td {
-    font-size: 1rem;
-    line-height: 1.5;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    vertical-align: middle;
 }
 
-.circle-status {
-    width: 7px;
-    height: 7px;
+.expenses-table tbody tr {
+    border-color: color-mix(in oklab, var(--color-base-content) 8%, transparent);
 }
 
-table thead tr th:first-child {
-    border-start-start-radius: 5px !important;
+.desktop-row:hover {
+    background: color-mix(in oklab, var(--color-base-content) 4%, var(--color-base-100));
 }
 
-table thead tr th:last-child {
-    border-start-end-radius: 5px !important;
+.desktop-row-excluded,
+.desktop-row-excluded:hover {
+    background: color-mix(in oklab, var(--color-error) 14%, var(--color-base-100));
 }
 
-/* driver overrides */
+.desktop-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 12rem;
+}
 
-/* Class assigned to popover wrapper */
-/* .driver-popover {} */
+.desktop-item-icon {
+    display: grid;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: 0.75rem;
+    background: var(--color-base-200);
+}
 
-/* Arrow pointing towards the highlighted element */
-/* .driver-popover-arrow {} */
+.desktop-item-text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.125rem;
+}
 
-/* Title and description */
-/* .driver-popover-title {}
-    .driver-popover-description {} */
+.desktop-item-name { font-weight: 600; overflow-wrap: anywhere; text-align: left; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.desktop-amount { text-align: right; white-space: nowrap; }
+.desktop-value { font-weight: 600; font-variant-numeric: tabular-nums; }
+.desktop-actions-heading, .desktop-actions { text-align: right; white-space: nowrap; }
 
-/* Close button displayed on the top right corner */
-/* .driver-popover-close-btn {} */
-
-/* Footer of the popover displaying progress and navigation buttons */
-/* .driver-popover-footer {}
-    .driver-popover-progress-text {}
-    .driver-popover-prev-btn {}
-    .driver-popover-next-btn {} */
 </style>
